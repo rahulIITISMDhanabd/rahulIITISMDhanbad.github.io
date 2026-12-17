@@ -64,22 +64,33 @@ img{max-width:100%;display:block}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 500px at 85% 10%,#1f4f7c 0,transparent 60%),radial-gradient(700px 400px at 10% 110%,#5a1c12 0,transparent 60%)}
 .hero svg.topo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.16}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:56px;align-items:center;padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#ffb199;margin-bottom:20px}
+.status{display:inline-flex;align-items:center;gap:10px;font:600 13px var(--sans);color:#d7f5e6;background:#2f9e6e26;border:1px solid #2f9e6e66;padding:6px 14px 6px 10px;border-radius:999px;margin-bottom:18px}
+.status i{width:9px;height:9px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 0 #3ddc97aa;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #3ddc9700}100%{box-shadow:0 0 0 0 #3ddc9700}}
+.rot{color:#fff;border-bottom:2px solid #ff7a4d;transition:opacity .35s,transform .35s;display:inline-block}
+.rot.out{opacity:0;transform:translateY(-6px)}
+.eyebrow{flex-wrap:wrap;display:inline-flex;align-items:center;gap:8px;font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#ffb199;margin-bottom:20px}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff7a4d;box-shadow:0 0 0 4px #ff7a4d33}
+.eyebrow{display:flex}
 .hero h1{font-size:clamp(38px,5.6vw,66px);line-height:1.03;margin-bottom:22px;color:#fff}
 .hero h1 em{font-style:italic;color:#ff9b73}
 .hero .lede{font-size:clamp(17px,1.6vw,19.5px);color:#c9d6e3;max-width:52ch;margin-bottom:30px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font:600 15px var(--sans);text-decoration:none;color:#fff;border:1px solid #ffffff38;background:#ffffff0a;transition:transform .2s,background .2s,border-color .2s}
 .btn:hover{transform:translateY(-1px);border-color:#ffffffaa;background:#ffffff14}
+.btn[hidden],.cl a[hidden]{display:none}
 .btn.pri{background:#e4572e;border-color:#e4572e}.btn.pri:hover{background:#f06a42}
 .btn svg{width:17px;height:17px}
 .pcard{position:relative;justify-self:end;width:min(100%,360px)}
-.pcard .ph{border-radius:20px;overflow:hidden;aspect-ratio:4/4.6;background:#13283d;box-shadow:0 30px 60px -20px #000c;border:1px solid #ffffff1f}
+.pcard::before{content:"";position:absolute;inset:-3px;border-radius:23px;background:conic-gradient(from var(--a,0deg),#2171b5,#6baed6,#fb6a4a,#cb181d,#2171b5);filter:blur(.5px);animation:spin 6s linear infinite;z-index:0}
+.pcard::after{content:"";position:absolute;inset:-26px;border-radius:40px;background:conic-gradient(from var(--a,0deg),#2171b555,#fb6a4a55,#2171b555);filter:blur(30px);animation:spin 6s linear infinite;z-index:-1;opacity:.8}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.pcard .ph{position:relative;z-index:1;border-radius:20px;overflow:hidden;aspect-ratio:4/4.6;background:#13283d;box-shadow:0 30px 60px -20px #000c;border:1px solid #ffffff1f}
 .pcard .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.pcard .tag{position:absolute;left:-28px;bottom:28px;background:#fff;color:#0d1622;border-radius:12px;padding:12px 16px;box-shadow:0 18px 40px -14px #000b;font:500 13px/1.35 var(--sans)}
+.pcard .tag{z-index:2;position:absolute;left:-28px;bottom:28px;background:#fff;color:#0d1622;border-radius:12px;padding:12px 16px;box-shadow:0 18px 40px -14px #000b;font:500 13px/1.35 var(--sans)}
 .pcard .tag b{display:block;font:600 15px var(--sans)}
-.pcard .tag2{position:absolute;right:-14px;top:24px;background:#e4572e;color:#fff;border-radius:999px;padding:7px 14px;font:600 12.5px var(--sans);box-shadow:0 12px 30px -10px #000a}
+.pcard .tag2{z-index:2;position:absolute;right:-14px;top:24px;background:#e4572e;color:#fff;border-radius:999px;padding:7px 14px;font:600 12.5px var(--sans);box-shadow:0 12px 30px -10px #000a}
 .hero .wrap.kw{display:block;padding-top:0;padding-bottom:0}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff1c;position:relative}
 .kpis div{padding:22px 24px 26px;border-right:1px solid #ffffff1c}
@@ -88,17 +99,25 @@ img{max-width:100%;display:block}
 .kpis span{font:500 13.5px var(--sans);color:#a9bccd}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:44px}.pcard{justify-self:start;width:min(100%,300px);margin-left:28px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(2){border-right:0}.kpis div:nth-child(-n+2){border-bottom:1px solid #ffffff1c}}
 
-/* affiliations */
+/* affiliations: logo wall */
 .aff{background:var(--bg2);border-bottom:1px solid var(--line)}
-.aff .wrap{padding-top:26px;padding-bottom:26px}
-.aff h2{font:600 12.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
-.lg{display:flex;flex-wrap:wrap;gap:10px}
-.lg div{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 16px 8px 8px;font:600 14px/1.25 var(--sans);transition:transform .2s,box-shadow .2s}
-.lg div:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.lg i{position:relative;flex:none;width:48px;height:48px;border-radius:10px;display:grid;place-items:center;font:700 12px var(--sans);font-style:normal;color:#fff;overflow:hidden}
-.lg i img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:2px}
-.lg small{display:block;color:var(--mut);font-weight:500;font-size:12.5px}
-
+.aff .wrap{padding-top:clamp(40px,5vw,60px);padding-bottom:clamp(40px,5vw,60px)}
+.aff .ah{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:26px}
+.aff h2{font:600 12.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.aff .ah p{margin:0;font:600 clamp(20px,2.2vw,26px)/1.2 var(--serif);color:var(--ink)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.lg div{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 16px 20px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.lg div:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent2) 35%,var(--line))}
+.lg i{position:relative;flex:none;width:84px;height:84px;border-radius:14px;display:grid;place-items:center;font:700 18px var(--sans);font-style:normal;color:#fff;overflow:hidden;background:#fff}
+.lg i img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px;transition:transform .3s}
+.lg div:hover i img{transform:scale(1.06)}
+.lg span{font:600 15px/1.3 var(--sans);color:var(--ink)}
+.lg small{display:block;color:var(--mut);font-weight:500;font-size:12.5px;line-height:1.4;margin-top:4px}
+.lg em{margin-top:auto;font:600 10.5px var(--sans);font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent2) 12%,transparent);color:var(--accent2)}
+.lg em.ed{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.lg em.tr{background:color-mix(in srgb,#2f9e6e 14%,transparent);color:#2f9e6e}
+:root[data-theme=dark] .lg i{box-shadow:0 0 0 1px #ffffff14}
+@media(max-width:520px){.lg{grid-template-columns:repeat(2,minmax(0,1fr))}.lg i{width:64px;height:64px}.lg div{padding:20px 10px 16px}}
 /* sections */
 section{padding:clamp(64px,8vw,104px) 0}
 section+section{border-top:1px solid var(--line)}
@@ -261,11 +280,12 @@ footer a{color:var(--mut)}
  <svg class="topo" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 600"><g fill="none" stroke="#9cc6ee" stroke-width="1" id="topo"></g></svg>
  <div class="wrap">
   <div class="rv">
-   <div class="eyebrow">Climate · Hydrology · Earth observation</div>
+   <div class="status"><i></i>Open to postdoc positions · 2027</div>
+   <div class="eyebrow">Researcher in&nbsp;<span class="rot" id="rot">Climate change</span></div>
    <h1>Tracking how a warming climate <em>drains</em> India's land.</h1>
    <p class="lede">I combine satellite observations, flux towers and physics-guided machine learning to measure evapotranspiration, anticipate flash drought and project future water stress across Indian river basins.</p>
    <div class="btns">
-    <a class="btn pri" href="#research">Explore research <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn cvb" href="Rahul_Kumar_CV.pdf" download hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CV</a><a class="btn pri" href="#research">Explore research <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="btn" href="https://www.linkedin.com/in/23dr0122" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
     <a class="btn" href="https://github.com/rahulIITISMDhanabd" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
     <a class="btn" href="mailto:23dr0122@iitism.ac.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
@@ -279,13 +299,13 @@ footer a{color:var(--mut)}
  </div>
  <div class="wrap kw"><div class="kpis rv">
   <div><b>EGU 2026</b><span>Oral talk · Vienna, Austria</span></div>
-  <div><b>Harvard SDL</b><span>Research intern · PhysET-X</span></div>
+  <div><b>IIT (ISM)</b><span>Senior Research Fellow · PhD</span></div>
   <div><b>Best Oral Poster</b><span>Award for DSET-India</span></div>
   <div><b>Hack4Sustain</b><span>Third Prize · 2026</span></div>
  </div></div>
 </div>
 
-<div class="aff"><div class="wrap"><h2>Studied, worked and trained with</h2><div class="lg" id="lg"></div></div></div>
+<div class="aff"><div class="wrap"><div class="ah"><div><h2>Affiliations</h2><p>Studied, worked and trained with</p></div></div><div class="lg" id="lg"></div></div></div>
 
 <main>
 <section id="about"><div class="wrap">
@@ -295,13 +315,12 @@ footer a{color:var(--mut)}
    <li><span>Position</span>Senior Research Fellow &amp; PhD Researcher</li>
    <li><span>Lab</span>Water Security and Climate Change Lab, IIT (ISM) Dhanbad</li>
    <li><span>Advisor</span>Prof. Riya Dutta</li>
-   <li><span>Visiting</span>Spatial Data Lab, Harvard University (remote)</li>
    <li><span>Email</span><a href="mailto:23dr0122@iitism.ac.in">23dr0122@iitism.ac.in</a></li>
   </ul>
   <div class="about rv">
    <p class="lead">I study how a warming climate is <em>accelerating water loss</em> from India's land surface, and what that means for drought and water security.</p>
    <p>My research sits at the intersection of climate science, hydrology and Earth observation. As temperatures rise, the atmosphere demands more water from soils and vegetation, so evapotranspiration grows and droughts can intensify within weeks. I build satellite-informed, physics-guided machine learning models to quantify these land–atmosphere water fluxes today, and project them under future climate scenarios.</p>
-   <p>I am a PhD researcher in Environmental Science and Engineering at IIT (ISM) Dhanbad, advised by Prof. Riya Dutta, and a research intern with the Spatial Data Lab at Harvard University, where I develop physics–ML hybrid models for evapotranspiration. I expect to complete my PhD in 2027 and am open to postdoctoral opportunities.</p>
+   <p>I am a PhD researcher in Environmental Science and Engineering at IIT (ISM) Dhanbad, advised by Prof. Riya Dutta, where I develop satellite-informed and physics-guided machine learning models for evapotranspiration. I expect to complete my PhD in 2027 and am open to postdoctoral opportunities.</p>
    <div class="chips"><span>Evapotranspiration</span><span>Flash drought</span><span>Physics-guided ML</span><span>CMIP6 projections</span><span>Remote sensing</span><span>River morphology</span><span>Water security</span></div>
   </div>
  </div>
@@ -316,14 +335,6 @@ footer a{color:var(--mut)}
   <div><b>Assess</b><small>Drought, flash drought &amp; water-security risk</small></div>
  </div>
  <div class="cards">
-  <article class="card rv">
-   <div class="top"><span class="where">Spatial Data Lab, Harvard University</span><span class="pill prog">Ongoing</span></div>
-   <h3>PhysET-X: physics–ML hybrids for evapotranspiration</h3>
-   <div class="tags"><span>Penman–Monteith</span><span>Priestley–Taylor</span><span>ERA5-Land</span><span>Hybrid ML</span></div>
-   <p>Hybrid models that pair machine learning with Penman–Monteith and Priestley–Taylor baselines, so predictions stay physically consistent as the climate moves beyond historical conditions.</p>
-   <p>Leave-one-basin-out experiments across Indian river basins test whether models transfer to unseen basins, with explicit physical-violation metrics.</p>
-   <div class="out">Built for reliable climate-impact assessment out of sample</div>
-  </article>
   <article class="card rv">
    <div class="top"><span class="where">IIT (ISM) Dhanbad</span><span class="pill done">Awarded</span></div>
    <h3>DSET-India: daily evapotranspiration ensemble</h3>
@@ -394,7 +405,6 @@ footer a{color:var(--mut)}
    <div class="it"><div class="d">2019 – 2021</div><h3>Master's, Environmental Science</h3><p class="org">Central University of Rajasthan</p><p>Grade 7.94</p></div>
   </div></div>
   <div class="rv"><h3 class="sub">Research experience</h3><div class="tl">
-   <div class="it"><div class="d">Ongoing</div><h3>Research Intern (remote)</h3><p class="org">Spatial Data Lab, Harvard University</p><p>PhysET-X: physics-aware hybrid machine learning for evapotranspiration across Indian river basins.</p></div>
    <div class="it"><div class="d">2023 – present</div><h3>Senior Research Fellow</h3><p class="org">Water Security and Climate Change Lab, IIT (ISM) Dhanbad</p><p>Evapotranspiration ensembles, drought metrics, CMIP6 projections and dataset benchmarking for Indian basins.</p></div>
   </div></div>
  </div>
@@ -417,6 +427,7 @@ footer a{color:var(--mut)}
   <div class="cl">
    <a href="mailto:23dr0122@iitism.ac.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>23dr0122@iitism.ac.in<small>Email · preferred</small></span></a>
    <a href="https://www.linkedin.com/in/23dr0122" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg><span>linkedin.com/in/23dr0122<small>LinkedIn</small></span></a>
+   <a class="cvb" href="Rahul_Kumar_CV.pdf" download hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Curriculum Vitae (PDF)<small>Download CV</small></span></a>
    <a href="https://github.com/rahulIITISMDhanabd" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><span>github.com/rahulIITISMDhanabd<small>GitHub · code</small></span></a>
   </div>
  </div>
@@ -433,11 +444,11 @@ $('#tg').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.da
 /* topographic contour lines in hero */
 {let g='';for(let k=0;k<14;k++){let d='';for(let x=0;x<=1200;x+=20){const y=40+k*42+Math.sin(x/140+k*.7)*18+Math.sin(x/53+k)*7;d+=(x?'L':'M')+x+' '+y.toFixed(1)}g+=`<path d="${d}"/>`}$('#topo').innerHTML=g}
 /* institutions: logo file if present, else monogram */
-const lg=[["IIT","#7a1f2b","IIT (ISM) Dhanbad","PhD · Senior Research Fellow","IIT-ISM.png"],["H","#a51c30","Harvard University","Spatial Data Lab · Research intern","https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Harvard_University_coat_of_arms.svg/250px-Harvard_University_coat_of_arms.svg.png"],["IISc","#1f4e8c","IISc Bengaluru","Monsoon School · GRACE Hackweek · DCCC","https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/Indian_Institute_of_Science_2019_logo.svg/250px-Indian_Institute_of_Science_2019_logo.svg.png"],["BHU","#8a3b12","Banaras Hindu University","PG Diploma, Remote Sensing & GIS","bhu.jpg"],["CUR","#2e6b3f","Central University of Rajasthan","Master's, Environmental Science","curaj.jpg"],["UCI","#1d4f91","UC Irvine","AI for Environmental Intelligence","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/The_University_of_California_Irvine.svg/250px-The_University_of_California_Irvine.svg.png"],["KGP","#5b2a86","IIT Kharagpur","ML in Climate & Hydrology","https://upload.wikimedia.org/wikipedia/en/thumb/1/1c/IIT_Kharagpur_Logo.svg/250px-IIT_Kharagpur_Logo.svg.png"],["CCAI","#0f766e","Climate Change AI","Summer School, AI for Climate Action","https://www.climatechange.ai/images/logo_small_green.png"],["EGU","#0b4f8a","European Geosciences Union","General Assembly 2026, Vienna","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/EGU_plain_blue_logo.svg/250px-EGU_plain_blue_logo.svg.png"]];
+const lg=[["IIT","#7a1f2b","IIT (ISM) Dhanbad","PhD · Senior Research Fellow","IIT-ISM.png","Research"],["IISc","#1f4e8c","IISc Bengaluru","Monsoon School · GRACE Hackweek · DCCC","https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/Indian_Institute_of_Science_2019_logo.svg/250px-Indian_Institute_of_Science_2019_logo.svg.png","Training"],["BHU","#8a3b12","Banaras Hindu University","PG Diploma, Remote Sensing & GIS","bhu.jpg","Education"],["CUR","#2e6b3f","Central University of Rajasthan","Master's, Environmental Science","curaj.jpg","Education"],["UCI","#1d4f91","UC Irvine","AI for Environmental Intelligence","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/The_University_of_California_Irvine.svg/250px-The_University_of_California_Irvine.svg.png","Training"],["KGP","#5b2a86","IIT Kharagpur","ML in Climate & Hydrology","https://upload.wikimedia.org/wikipedia/en/thumb/1/1c/IIT_Kharagpur_Logo.svg/250px-IIT_Kharagpur_Logo.svg.png","Training"],["CCAI","#0f766e","Climate Change AI","Summer School, AI for Climate Action","https://www.climatechange.ai/images/logo_small_green.png","Training"],["EGU","#0b4f8a","European Geosciences Union","General Assembly 2026, Vienna","https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/EGU_plain_blue_logo.svg/250px-EGU_plain_blue_logo.svg.png","Conference"]];
 /* Official logos (Wikimedia Commons / Wikipedia / climatechange.ai). If any link ever breaks, a coloured monogram shows instead. */
-$('#lg').innerHTML=lg.map(([m,c,n,r,f])=>`<div><i style="background:${c}">${m}${f?`<img src="${f}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</i><span>${n}<small>${r}</small></span></div>`).join('');
+$('#lg').innerHTML=lg.map(([m,c,n,r,f,k])=>`<div><i style="background:${c}">${m}${f?`<img src="${f}" alt="${n} logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</i><span>${n}<small>${r}</small></span><em class="${k==='Education'?'ed':k==='Training'?'tr':''}">${k}</em></div>`).join('');
 /* news */
-const nw=[["Oct 2026","Attended the Indo-French Monsoon School on Remote Sensing for Critical Zone Science and the GRACE Hackweek at IISc Bengaluru."],["Oct 2026","Completed the course <em>Climate Change and Forests</em> at the Divecha Centre for Climate Change, IISc."],["Jul 2026","Joined the Climate Change AI Virtual Summer School on AI for Climate Action."],["2026","Won Third Prize at Hack4Sustain 2026 with teammates Sandeep and Rickey Naorem."],["2026","Presented fine-scale evapotranspiration projections for the Krishna River Basin at EGU 2026, Vienna."],["Ongoing","Research intern on PhysET-X at the Spatial Data Lab, Harvard University."]];
+const nw=[["Oct 2026","Attended the Indo-French Monsoon School on Remote Sensing for Critical Zone Science and the GRACE Hackweek at IISc Bengaluru."],["Oct 2026","Completed the course <em>Climate Change and Forests</em> at the Divecha Centre for Climate Change, IISc."],["Jul 2026","Joined the Climate Change AI Virtual Summer School on AI for Climate Action."],["2026","Won Third Prize at Hack4Sustain 2026 with teammates Sandeep and Rickey Naorem."],["2026","Presented fine-scale evapotranspiration projections for the Krishna River Basin at EGU 2026, Vienna."]];
 $('#nw').innerHTML=nw.map(([d,t])=>`<li><time>${d}</time><span>${t}</span></li>`).join('');
 /* gallery */
 const P='img/rahul-website/img/';
@@ -462,6 +473,10 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 /* training */
 const tr=[["Oct 2026","Climate Change and Forests: An Interactive Approach to Science and Governance","Divecha Centre for Climate Change, IISc Bengaluru"],["Oct 2026","Indo-French Monsoon School on Remote Sensing for Critical Zone Science","IISc Bengaluru"],["Oct 2026","GRACE Hackweek: GRACE and GRACE-FO time-variable gravity","IISc Bengaluru"],["Jul–Aug 2026","Virtual Summer School on AI for Climate Action","Climate Change AI"],["2026","Certificate in AI for Environmental Intelligence","UC Irvine, USA"],["2025","Statistical and ML Techniques in Climate Change and Hydrological Studies","IIT Kharagpur"],["2024","NGP-DST Summer School on Geospatial Technologies","IIT (ISM) Dhanbad"]];
 $('#tr').innerHTML=tr.map(([d,a,b])=>`<div><span class="d">${d}</span><b>${a}</b><small>${b}</small></div>`).join('');
+/* rotating research areas */
+{const w=["Climate change","Evapotranspiration","Flash drought","Physics-guided ML","Earth observation","Water security"],r=$('#rot');let i=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{r.classList.add('out');setTimeout(()=>{i=(i+1)%w.length;r.textContent=w[i];r.classList.remove('out')},350)},2600)}
+/* CV: show download buttons only once the PDF exists */
+fetch('Rahul_Kumar_CV.pdf',{method:'HEAD'}).then(r=>{if(r.ok)$$('.cvb').forEach(a=>a.hidden=false)}).catch(()=>{});
 /* active nav */
 const links=$$('.links a'),secs=links.map(a=>$(a.getAttribute('href'))).filter(Boolean);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=links.find(a=>a.classList.contains('on'));a&&a.scrollIntoView({block:'nearest',inline:'nearest'})}}),{rootMargin:'-45% 0px -50% 0px'});
