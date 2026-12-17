@@ -14,74 +14,60 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050b14'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2333e1c4' stroke-width='3'/%3E%3Ctext x='32' y='39' font-family='monospace' font-size='18' font-weight='700' fill='%23ffb347' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Rahul Kumar","jobTitle":"Senior Research Fellow and PhD Researcher","affiliation":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology (ISM) Dhanbad"},"email":"mailto:23dr0122@iitism.ac.in","sameAs":["https://www.linkedin.com/in/23dr0122","https://github.com/rahulIITISMDhanabd"],"knowsAbout":["Evapotranspiration","Flash drought","Water security","Climate change","CMIP6","Physics-guided machine learning","Remote sensing"]}
 </script>
 <style>
-:root{--bg:#050b14;--bg2:#08121f;--panel:#0b1828cc;--line:#16304a;--line2:#1f4566;--ink:#e6f1fa;--ink2:#a9bfd3;--mut:#6f8aa3;--cyan:#33e1c4;--blue:#3d9bff;--amber:#ffb347;--red:#ff5a4e;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--w:1200px;color-scheme:dark}
+:root{--bg:#050b14;--bg2:#08121f;--panel:#0b1828cc;--line:#16304a;--line2:#1f4566;--ink:#e6f1fa;--ink2:#a9bfd3;--mut:#6f8aa3;--cyan:#33e1c4;--blue:#3d9bff;--amber:#ffb347;--red:#ff5a4e;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--sans:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Source Serif 4',Georgia,serif;--w:1200px;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;opacity:.18;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%)}
-h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.15}
 p{margin:0 0 14px}
 a{color:var(--cyan);text-underline-offset:3px}
 img{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
 .mono{font-family:var(--mono)}
-.stripes{height:4px;background:linear-gradient(90deg,#08306b,#08519c,#2171b5,#4292c6,#6baed6,#9ecae1,#c6dbef,#fcbba1,#fc9272,#fb6a4a,#ef3b2c,#cb181d,#a50f15,#67000d)}
+.stripes{height:3px;background:linear-gradient(90deg,#08306b,#08519c,#2171b5,#4292c6,#6baed6,#9ecae1,#c6dbef,#fcbba1,#fc9272,#fb6a4a,#ef3b2c,#cb181d,#a50f15,#67000d)}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:30;background:#050b14d9;backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;flex:none}
-.brand i{width:32px;height:32px;border-radius:50%;border:2px solid var(--cyan);display:grid;place-items:center;font:700 11px var(--mono);font-style:normal;color:var(--amber)}
+.brand i{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink2);display:grid;place-items:center;font:600 12px var(--serif);font-style:normal;color:var(--ink)}
 .brand b{font-weight:600;font-size:16px}
 .links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .links::-webkit-scrollbar{display:none}
-.links a{flex:none;font:500 12.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mut);text-decoration:none;padding:8px 11px;border-radius:6px;transition:color .2s,background .2s}
+.links a{flex:none;font:500 14px var(--sans);color:var(--mut);text-decoration:none;padding:8px 11px;border-radius:6px;transition:color .2s,background .2s}
 .links a:hover,.links a.on{color:var(--cyan);background:#33e1c412}
 @media(max-width:760px){.brand b{display:none}}
 
 /* hero */
-.hero{position:relative;min-height:calc(100vh - 66px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
-#field{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050b14f2 0%,#050b14cc 42%,#050b1440 75%,#050b1499 100%),linear-gradient(0deg,#050b14 0%,transparent 30%)}
+.hero{position:relative;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
+.hero .bgph{position:absolute;inset:0;z-index:-3;background:#050b14 url(https://i.ytimg.com/vi/8s9dWp1EHqI/maxresdefault.jpg) center 40%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050b14f0 0%,#050b14cc 45%,#050b1480 75%,#050b14b3 100%),linear-gradient(0deg,#050b14 0%,transparent 40%)}
+.hero .credit{position:absolute;right:14px;top:12px;font:400 10px var(--mono);color:#ffffff73;z-index:1}
+.hero .credit a{color:inherit}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:48px}
-.tag{display:inline-flex;align-items:center;gap:10px;font:500 12.5px var(--mono);color:var(--cyan);border:1px solid #33e1c455;background:#33e1c40f;padding:6px 14px 6px 10px;border-radius:999px;margin-bottom:24px}
-.tag i{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #33e1c4aa}70%{box-shadow:0 0 0 10px #33e1c400}100%{box-shadow:0 0 0 0 #33e1c400}}
-.hero h1{font-size:clamp(44px,6.6vw,84px);line-height:.98;letter-spacing:-.04em;margin-bottom:10px}
-.hero h1 span{display:block;background:linear-gradient(90deg,var(--cyan),var(--blue) 45%,var(--amber) 80%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font:500 clamp(14px,1.4vw,16px) var(--mono);color:var(--ink2);margin:18px 0 22px;min-height:1.6em}
-.role b{color:var(--amber);font-weight:500}
-.role .cur{display:inline-block;width:9px;height:1.05em;background:var(--amber);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+.tag{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:18px;border-left:3px solid var(--amber);padding-left:12px}
+.hero h1{font-size:clamp(44px,6vw,76px);line-height:1;letter-spacing:-.02em;margin-bottom:6px;color:#fff}
+.role{font:400 clamp(16px,1.5vw,18px) var(--sans);color:#cfe0ee;margin:14px 0 22px}
 .lede{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink2);max-width:54ch;margin-bottom:30px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:8px;font:500 14px var(--mono);text-decoration:none;color:var(--ink);border:1px solid var(--line2);background:#0b1828aa;transition:all .2s}
-.btn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
-.btn.pri{background:var(--cyan);border-color:var(--cyan);color:#03201b;font-weight:600}
-.btn.pri:hover{background:#5ff0d8;color:#03201b}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;font:600 14.5px var(--sans);text-decoration:none;color:var(--ink);border:1px solid var(--line2);background:#0b1828aa;transition:all .2s}
+.btn:hover{border-color:#e6f1fa;color:#fff}
+.btn.pri{background:#e6f1fa;border-color:#e6f1fa;color:#050b14}
+.btn.pri:hover{background:#fff;color:#050b14}
 .btn svg{width:16px;height:16px}
 .btn[hidden]{display:none}
 
-/* scanner portrait */
-.scan{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:1}
-.scan .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line2)}
-.scan .ring.r2{inset:7%;border-style:dashed;border-color:#33e1c455;animation:rot 40s linear infinite}
-.scan .ring.r3{inset:-5%;border-color:#3d9bff22}
-@keyframes rot{to{transform:rotate(360deg)}}
-.scan .sweep{position:absolute;inset:7%;border-radius:50%;background:conic-gradient(from 0deg,#33e1c400 0deg,#33e1c400 300deg,#33e1c455 355deg,#33e1c4 360deg);animation:rot 5s linear infinite;mix-blend-mode:screen;z-index:2;pointer-events:none}
-.scan .ph{position:absolute;inset:14%;border-radius:50%;overflow:hidden;border:2px solid var(--cyan);box-shadow:0 0 60px -10px #33e1c4aa,inset 0 0 40px #0008}
-.scan .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(1.05) contrast(1.03)}
-.scan .tick{position:absolute;inset:0;z-index:1}
-.scan .lbl{position:absolute;font:500 11px/1.4 var(--mono);color:var(--ink2);background:#050b14e6;border:1px solid var(--line2);padding:6px 10px;border-radius:6px;z-index:3;white-space:nowrap}
-.scan .lbl b{color:var(--cyan);font-weight:500}
-.scan .l1{top:4%;left:-4%}.scan .l2{bottom:10%;right:-8%}.scan .l3{bottom:-2%;left:2%}
-.scan .lbl.l2 b{color:var(--amber)}
+/* portrait */
+.pf{justify-self:center;width:min(100%,340px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid #ffffffe6;box-shadow:0 24px 60px -20px #000c}
+.pf img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 
 .readout{position:relative;border-top:1px solid var(--line);background:#050b14b3;backdrop-filter:blur(6px)}
 .readout .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -90,13 +76,12 @@ img{max-width:100%;display:block}
 .readout small{display:block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
 .readout b{font:600 clamp(18px,2vw,23px) var(--sans);color:var(--ink)}
 .readout b em{font-style:normal;color:var(--amber)}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:56px;padding-top:44px}.scan{width:min(82%,340px)}.readout .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.readout div.k:nth-child(2){border-right:0}.readout div.k:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:56px;padding-top:44px}.pf{width:min(70%,280px)}.readout .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.readout div.k:nth-child(2){border-right:0}.readout div.k:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
 /* sections */
 section{padding:clamp(72px,9vw,120px) 0;position:relative}
 .sh{margin-bottom:44px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px}
-.sh .n{font:500 12.5px var(--mono);color:var(--cyan);letter-spacing:.1em;margin-bottom:12px}
-.sh .n::before{content:"//  "}
+.sh .n{font:600 13px var(--sans);color:var(--amber);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
 .sh h2{font-size:clamp(32px,4.2vw,52px)}
 .sh p{color:var(--ink2);max-width:52ch;margin:0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(6px)}
@@ -111,7 +96,7 @@ section{padding:clamp(72px,9vw,120px) 0;position:relative}
 .spec div:last-child{border-bottom:0}
 .spec span{font:500 11.5px/2 var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips span{font:500 12.5px var(--mono);padding:6px 11px;border-radius:6px;border:1px solid var(--line2);color:var(--ink2);background:#0b182880}
+.chips span{font:500 13.5px var(--sans);padding:6px 11px;border-radius:6px;border:1px solid var(--line2);color:var(--ink2);background:#0b182880}
 @media(max-width:900px){.about{grid-template-columns:1fr}}
 
 /* logos */
@@ -119,7 +104,7 @@ section{padding:clamp(72px,9vw,120px) 0;position:relative}
 .logos h3{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
 .lg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
 .lg div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 8px 14px;border-radius:12px;border:1px solid var(--line);background:#0b182880;transition:all .25s}
-.lg div:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 12px 30px -16px #33e1c488}
+.lg div:hover{border-color:var(--line2)}
 .lg i{position:relative;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 13px var(--mono);font-style:normal;color:#0b1828;overflow:hidden;box-shadow:0 0 0 3px #ffffff14}
 .lg i img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7px;background:#fff}
 .lg span{font:600 12.5px/1.3 var(--sans);color:var(--ink)}
@@ -131,7 +116,6 @@ section{padding:clamp(72px,9vw,120px) 0;position:relative}
 .proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .pc{display:flex;flex-direction:column;overflow:hidden;transition:border-color .25s,transform .25s}
 .pc:hover{border-color:var(--line2);transform:translateY(-3px)}
-.pc svg.viz{display:block;width:100%;height:150px;background:linear-gradient(180deg,#071426,#050b14);border-bottom:1px solid var(--line)}
 .pc .bd{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
 .pc .meta{display:flex;justify-content:space-between;gap:10px;font:500 11.5px var(--mono);color:var(--mut);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
 .st{color:var(--cyan)}.st.w{color:var(--amber)}
@@ -141,7 +125,51 @@ section{padding:clamp(72px,9vw,120px) 0;position:relative}
 .pc .tags span{font:500 11px var(--mono);padding:3px 8px;border-radius:4px;background:#16304a80;color:var(--ink2)}
 .pc .out{font:500 13px var(--mono);color:var(--amber);margin-bottom:12px}
 .pc .out::before{content:"▸ "}
+.pc .out a{color:var(--amber)}
 @media(max-width:860px){.proj{grid-template-columns:1fr}}
+/* physics panel */
+.phys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;margin-bottom:22px}
+.eq{padding:26px 26px 22px}
+.eq h3,.plot h3{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+.eq .ttl{font-size:22px;font-weight:600;margin-bottom:18px}
+.eq .math{font-size:clamp(15px,1.55vw,19px);overflow-x:auto;padding:16px 8px;border-radius:10px;background:#050b14;border:1px solid var(--line);margin-bottom:16px;color:#fff;text-align:center}
+.eq .math .fallback{font:500 14px var(--mono);color:var(--ink2)}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;font-size:13.5px;color:var(--ink2)}
+.terms b{font:600 13px var(--mono);color:var(--amber);margin-right:6px}
+.eq .note{margin:16px 0 0;font:400 13px/1.55 var(--mono);color:var(--mut);border-top:1px dashed var(--line2);padding-top:12px}
+.eq .note em{font-style:normal;color:var(--red)}
+.plot{padding:22px 22px 18px}
+.plot .ttl{font-size:20px;font-weight:600;margin-bottom:4px}
+.plot .sub{font:400 12.5px var(--mono);color:var(--mut);margin:0 0 8px}
+#etplot{width:100%;height:auto;display:block}
+#etplot text{font-family:var(--mono);font-size:11px;fill:#6f8aa3}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:8px}
+.ctl label{display:block;font:500 12px var(--mono);color:var(--ink2)}
+.ctl label b{color:var(--ink);float:right;font-weight:600}
+.ctl input[type=range]{width:100%;accent-color:var(--amber);margin-top:6px}
+.res{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2);font:500 12.5px var(--mono);color:var(--mut)}
+.res b{display:block;font:600 22px var(--sans);color:var(--ink)}
+.res .up b{color:var(--red)}
+@media(max-width:900px){.phys{grid-template-columns:1fr}.terms{grid-template-columns:1fr}}
+
+
+
+/* IFCWS spotlight */
+.spot{margin-top:22px;padding:24px}
+.spot .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:flex-end;margin-bottom:18px}
+.spot h3{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.spot .ttl{font-size:22px;font-weight:600}
+.spot .hd p{margin:0;color:var(--ink2);font-size:14.5px;max-width:52ch}
+.figs{display:grid;grid-template-columns:1.25fr 1fr 1fr .8fr;gap:12px}
+.figs figure{margin:0;display:flex;flex-direction:column;background:#fff;border-radius:10px;overflow:hidden;cursor:zoom-in;border:1px solid var(--line)}
+.figs figure img{width:100%;height:200px;object-fit:contain;padding:10px;background:#fff;transition:transform .4s}
+.figs figure:hover img{transform:scale(1.04)}
+.figs figcaption{background:#0b1828;color:var(--ink2);font:500 11.5px/1.4 var(--mono);padding:9px 11px;border-top:1px solid var(--line);flex:1}
+.figs figcaption b{color:var(--ink);font-family:var(--sans);font-size:13px;display:block;margin-bottom:2px}
+.spot .cr{margin:14px 0 0;font:400 11.5px/1.5 var(--mono);color:var(--mut)}
+.spot .cr a{color:var(--ink2)}
+@media(max-width:960px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.figs{grid-template-columns:1fr}}
 
 /* output: talks + awards */
 .out2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
@@ -200,7 +228,7 @@ section{padding:clamp(72px,9vw,120px) 0;position:relative}
 
 /* contact */
 .cta{padding:clamp(32px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center;position:relative;overflow:hidden}
-.cta::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,#33e1c430,transparent 65%)}
+
 .cta h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:14px}
 .cta p{color:var(--ink2);margin:0}
 .cl{display:grid;gap:10px;position:relative}
@@ -221,17 +249,18 @@ footer a{color:var(--mut)}
 <body>
 <header class="nav"><div class="wrap">
  <a class="brand" href="#top" aria-label="Rahul Kumar, home"><i>RK</i><b>Rahul Kumar</b></a>
- <nav class="links" aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#output">Output</a><a href="#journey">Journey</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+ <nav class="links" aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#output">Presentations</a><a href="#journey">Education</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
 </div></header>
 <div class="stripes" aria-hidden="true"></div>
 
 <div class="hero" id="top">
- <canvas id="field" aria-hidden="true"></canvas>
+ <div class="bgph" role="img" aria-label="Heritage Building, IIT (ISM) Dhanbad"></div>
+ <div class="credit">Main Building, IIT (ISM) Dhanbad · image: <a href="https://www.youtube.com/watch?v=8s9dWp1EHqI" rel="noopener">IIT (ISM) Dhanbad, Campus View</a></div>
  <div class="wrap">
   <div>
-   <div class="tag"><i></i>Open to postdoc positions · 2027</div>
-   <h1>Rahul Kumar<span>Climate &amp; Water Scientist</span></h1>
-   <div class="role" aria-live="polite">&gt; researching <b id="typed">evapotranspiration</b><span class="cur"></span></div>
+   <div class="tag">Senior Research Fellow · PhD candidate · IIT (ISM) Dhanbad</div>
+   <h1>Rahul Kumar</h1>
+   <div class="role">Hydroclimatology · Evapotranspiration · Drought · Remote sensing</div>
    <p class="lede">I turn satellite observations, flux towers and physics-guided machine learning into evidence on how a warming climate is drying India's land, from daily evapotranspiration to flash drought and future water stress.</p>
    <div class="btns">
     <a class="btn pri" href="#research">Explore research <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -240,15 +269,7 @@ footer a{color:var(--mut)}
     <a class="btn" href="https://github.com/rahulIITISMDhanabd" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
    </div>
   </div>
-  <div class="scan" aria-hidden="false">
-   <div class="ring r3"></div><div class="ring"></div><div class="ring r2"></div>
-   <svg class="tick" viewBox="0 0 100 100"><g stroke="#33e1c4" stroke-width=".4" opacity=".7" id="ticks"></g></svg>
-   <div class="ph"><img src="img/rahul-website/img/head.jpg" onerror="this.src='profile.jpg'" alt="Portrait of Rahul Kumar"></div>
-   <div class="sweep"></div>
-   <div class="lbl l1"><b>SRF · PhD</b> IIT (ISM) Dhanbad</div>
-   <div class="lbl l2"><b>LAT</b> 23.81°N <b>LON</b> 86.44°E</div>
-   <div class="lbl l3">Water Security &amp; Climate Change Lab</div>
-  </div>
+  <div class="pf"><img src="img/rahul-website/img/head.jpg" onerror="this.src='profile.jpg'" alt="Portrait of Rahul Kumar"></div>
  </div>
  <div class="readout"><div class="wrap">
   <div class="k"><small>Oral talk</small><b>EGU <em>2026</em></b></div>
@@ -260,12 +281,12 @@ footer a{color:var(--mut)}
 
 <main>
 <section id="about"><div class="wrap">
- <div class="sh rv"><div><div class="n">01 ABOUT</div><h2>Measuring a thirstier atmosphere</h2></div></div>
+ <div class="sh rv"><div><div class="n">1 · About</div><h2>Research profile</h2></div></div>
  <div class="about">
   <div class="rv">
    <p class="big">As India warms, the air demands more water from soils and crops. I quantify that <em>accelerating water loss</em> and what it means for drought and water security.</p>
    <p>My work sits where climate science, hydrology and Earth observation meet. I build satellite-informed, physics-guided machine learning models that estimate evapotranspiration today, detect drought that can develop within weeks, and project these fluxes under CMIP6 climate scenarios for Indian river basins.</p>
-   <div class="chips"><span>evapotranspiration</span><span>flash_drought</span><span>physics_guided_ml</span><span>cmip6</span><span>remote_sensing</span><span>river_morphology</span><span>water_security</span></div>
+   <div class="chips"><span>evapotranspiration</span><span>flash drought</span><span>physics guided ML</span><span>CMIP6</span><span>remote sensing</span><span>river morphology</span><span>water security</span></div>
   </div>
   <div class="panel spec rv">
    <div><span>Role</span>Senior Research Fellow &amp; PhD Researcher</div>
@@ -279,10 +300,37 @@ footer a{color:var(--mut)}
 </div></section>
 
 <section id="research"><div class="wrap">
- <div class="sh rv"><div><div class="n">02 RESEARCH</div><h2>From pixels to policy</h2></div><p>Four lines of work linking satellite data, models and climate projections to water-security risk.</p></div>
+ <div class="sh rv"><div><div class="n">2 · Research</div><h2>Research themes</h2></div><p>The physics of evaporative demand, and five lines of work linking satellite data, models and climate projections to water-security risk.</p></div>
+ <div class="phys">
+  <div class="panel eq rv">
+   <h3>Governing equation</h3>
+   <div class="ttl">FAO-56 Penman–Monteith reference evapotranspiration</div>
+   <div class="math" id="pm" data-tex="ET_0=\dfrac{0.408\,\Delta\,(R_n-G)+\gamma\,\dfrac{900}{T+273}\,u_2\,(e_s-e_a)}{\Delta+\gamma\,(1+0.34\,u_2)}"><span class="fallback">ET₀ = [0.408 Δ (Rₙ − G) + γ (900 / (T + 273)) u₂ (eₛ − eₐ)] / [Δ + γ (1 + 0.34 u₂)]</span></div>
+   <div class="terms">
+    <div><b>Δ</b>slope of vapour-pressure curve</div><div><b>Rₙ</b>net radiation (MJ m⁻² d⁻¹)</div>
+    <div><b>γ</b>psychrometric constant</div><div><b>G</b>soil heat flux</div>
+    <div><b>T</b>mean air temperature (°C)</div><div><b>u₂</b>wind speed at 2 m</div>
+    <div><b>eₛ − eₐ</b>vapour-pressure deficit</div><div><b>ET₀</b>reference ET (mm d⁻¹)</div>
+   </div>
+   <div class="math" style="margin:16px 0 0;font-size:15px" id="cc" data-tex="e_s(T)=0.6108\,\exp\!\left(\dfrac{17.27\,T}{T+237.3}\right)"><span class="fallback">eₛ(T) = 0.6108 exp(17.27 T / (T + 237.3))</span></div>
+   <p class="note">Saturation vapour pressure grows by roughly <em>6–7% per °C</em> (Clausius–Clapeyron), so a warmer atmosphere pulls harder on soils and crops. My models pair this physics with machine learning and satellite data.</p>
+  </div>
+  <div class="panel plot rv">
+   <h3>Sensitivity analysis</h3>
+   <div class="ttl">How warming raises evaporative demand</div>
+   <p class="sub">ET₀ computed live from the equation · Rₙ = 15 MJ m⁻² d⁻¹, G = 0, sea level · illustrative inputs</p>
+   <svg id="etplot" viewBox="0 0 460 260" role="img" aria-label="Reference evapotranspiration versus air temperature"></svg>
+   <div class="ctl">
+    <label>Air temperature <b id="tv">30 °C</b><input type="range" id="ti" min="15" max="40" step="0.5" value="30"></label>
+    <label>Warming scenario <b id="dv">+2.0 °C</b><input type="range" id="di" min="0" max="4" step="0.5" value="2"></label>
+    <label>Relative humidity <b id="hv">50 %</b><input type="range" id="hi" min="20" max="90" step="5" value="50"></label>
+    <label>Wind speed u₂ <b id="uv">2.0 m/s</b><input type="range" id="ui" min="0.5" max="5" step="0.5" value="2"></label>
+   </div>
+   <div class="res"><div>today<b id="r0">–</b></div><div>warmer<b id="r1">–</b></div><div class="up">change<b id="r2">–</b></div><div>VPD<b id="r3">–</b></div></div>
+  </div>
+ </div>
  <div class="proj">
   <article class="panel pc rv">
-   <svg class="viz" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="v1"></svg>
    <div class="bd"><div class="meta"><span>IIT (ISM) Dhanbad</span><span class="st">● Awarded</span></div>
    <h3>DSET-India: daily evapotranspiration ensemble</h3>
    <p>A high-resolution multi-model ensemble of daily actual evapotranspiration for mainland India, benchmarked against lysimeters and eddy-covariance towers and used to track drought and flash drought.</p>
@@ -290,7 +338,6 @@ footer a{color:var(--mut)}
    <div class="tags"><span>ensemble</span><span>eddy covariance</span><span>lysimeters</span><span>flash drought</span></div></div>
   </article>
   <article class="panel pc rv">
-   <svg class="viz" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true" id="v2"></svg>
    <div class="bd"><div class="meta"><span>Krishna Basin · EGU 2026</span><span class="st">● Presented</span></div>
    <h3>Future evapotranspiration under CMIP6</h3>
    <p>CMIP6 projections, quantile-mapped meteorology and a Bayesian network project daily evapotranspiration at 0.1° to support basin-scale water planning under climate change.</p>
@@ -298,24 +345,40 @@ footer a{color:var(--mut)}
    <div class="tags"><span>cmip6</span><span>quantile mapping</span><span>bayesian network</span><span>0.1° daily</span></div></div>
   </article>
   <article class="panel pc rv">
-   <svg class="viz" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true" id="v3"></svg>
    <div class="bd"><div class="meta"><span>6 peninsular basins</span><span class="st w">● Ongoing</span></div>
    <h3>Which evapotranspiration data can we trust?</h3>
    <p>Benchmarking gridded reanalysis and land-surface products against a basin water-balance reference for the Krishna, Godavari, Cauvery, Narmada, Tapti and Mahanadi, 2014–2023.</p>
    <div class="tags"><span>water balance</span><span>reanalysis</span><span>ldas</span><span>2014–2023</span></div></div>
   </article>
   <article class="panel pc rv">
-   <svg class="viz" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true" id="v4"></svg>
    <div class="bd"><div class="meta"><span>Penna River · Earth observation</span><span class="st w">● In progress</span></div>
    <h3>Monsoon flooding vs lasting channel change</h3>
    <p>Sentinel-1 SAR, Sentinel-2 and gauge records separate transient monsoon inundation from persistent planform and riparian-vegetation change along the Penna River.</p>
    <div class="tags"><span>sentinel-1</span><span>sentinel-2</span><span>mndwi · ndvi</span><span>earth engine</span></div></div>
   </article>
+  <article class="panel pc rv">
+   <div class="bd"><div class="meta"><span>Hack4Sustain 2026 · Dhanbad</span><span class="st">● Third Prize</span></div>
+   <h3>Greener Top: digital twin of a blue-green roof</h3>
+   <p>A physics-based model of a pilot roof driven by hourly ERA5 weather for Dhanbad. It solves the roof's water and heat balance, assimilates sensor data, controls the valve and recycles monsoon water through a storage tank for cooling.</p>
+   <div class="out"><a href="https://rahuliitismdhanabd.github.io/greener-top-twin/" rel="noopener">Live demo</a> · <a href="https://github.com/rahulIITISMDhanabd/greener-top-twin" rel="noopener">Code</a> · team with Sandeep &amp; Rickey Naorem</div>
+   <div class="tags"><span>digital twin</span><span>ERA5</span><span>water balance</span><span>urban heat</span></div></div>
+  </article>
+ </div>
+
+ <div class="panel spot rv">
+  <div class="hd"><div><h3>Training · IFCWS Indo-French Monsoon School, IISc Bengaluru · October 2026</h3><div class="ttl">Evapotranspiration from thermal infrared (TRISHNA · SWEAT)</div></div><p>Hands-on with the energy-balance models planned for the Indo-French TRISHNA satellite: the evaporative-fraction (EVASPA) and STIC approaches to mapping ET and water stress.</p></div>
+  <div class="figs" id="figs">
+   <figure data-src="https://raw.githubusercontent.com/esarrazin/sweat-tutorials/main/docs/images/ef_schema_2.png"><img src="https://raw.githubusercontent.com/esarrazin/sweat-tutorials/main/docs/images/ef_schema_2.png" alt="Evaporative fraction method: land surface temperature versus vegetation cover with dry and wet edges" loading="lazy"><figcaption><b>Evaporative fraction</b>LST vs vegetation cover, dry &amp; wet edges</figcaption></figure>
+   <figure data-src="https://raw.githubusercontent.com/esarrazin/sweat-tutorials/main/docs/images/unstressed.png"><img src="https://raw.githubusercontent.com/esarrazin/sweat-tutorials/main/docs/images/unstressed.png" alt="Diurnal radiation and ET curves for unstressed vegetation" loading="lazy"><figcaption><b>Unstressed canopy</b>radiation and ET stay in step through the day</figcaption></figure>
+   <figure data-src="https://raw.githubusercontent.com/esarrazin/sweat-tutorials/main/docs/images/stressed.png"><img src="https://raw.githubusercontent.com/esarrazin/sweat-tutorials/main/docs/images/stressed.png" alt="Diurnal radiation and ET curves for stressed vegetation" loading="lazy"><figcaption><b>Water-stressed canopy</b>ET collapses at midday: the drought signal</figcaption></figure>
+   <figure data-src="https://raw.githubusercontent.com/esarrazin/sweat-tutorials/main/docs/images/stic_model.png"><img src="https://raw.githubusercontent.com/esarrazin/sweat-tutorials/main/docs/images/stic_model.png" alt="STIC surface energy balance resistance model" loading="lazy"><figcaption><b>STIC model</b>surface-temperature initiated closure</figcaption></figure>
+  </div>
+  <p class="cr">Figures: <a href="https://github.com/esarrazin/sweat-tutorials" rel="noopener">SWEAT tutorials</a>, Emmanuelle Sarrazin / TRISHNA Ecosystem Stress group, used under CC BY-NC-SA 4.0 (unmodified).</p>
  </div>
 </div></section>
 
 <section id="output"><div class="wrap">
- <div class="sh rv"><div><div class="n">03 OUTPUT</div><h2>Talks &amp; recognition</h2></div></div>
+ <div class="sh rv"><div><div class="n">3 · Presentations</div><h2>Presentations &amp; awards</h2></div></div>
  <div class="out2">
   <div class="panel list rv">
    <div class="pub"><div class="y">2026</div><div><div class="t">Reliable basin-scale projection of evapotranspiration at fine spatiotemporal scale using machine learning-based techniques</div><div class="v"><b style="color:var(--ink)">Kumar, R.</b> &amp; Dutta, R. · EGU General Assembly, Vienna · EGU26-284</div></div></div>
@@ -324,14 +387,14 @@ footer a{color:var(--mut)}
   </div>
   <div class="aw">
    <div class="panel rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg><div><b>Best Oral Poster Award</b><small>DSET-India ensemble</small></div></div>
-   <div class="panel rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><div><b>Third Prize, Hack4Sustain 2026</b><small>Team with Sandeep &amp; Rickey Naorem</small></div></div>
+   <div class="panel rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><div><b>Third Prize, Hack4Sustain 2026</b><small>Greener Top digital twin · <a href="https://rahuliitismdhanabd.github.io/greener-top-twin/" rel="noopener">live demo</a></small></div></div>
    <div class="panel rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><div><b>Talk at EGU General Assembly</b><small>Vienna, Austria · 2026</small></div></div>
   </div>
  </div>
 </div></section>
 
 <section id="journey"><div class="wrap">
- <div class="sh rv"><div><div class="n">04 JOURNEY</div><h2>Education, training &amp; skills</h2></div></div>
+ <div class="sh rv"><div><div class="n">4 · Education &amp; training</div><h2>Education, training &amp; skills</h2></div></div>
  <div class="jr">
   <div class="panel tl rv"><h3>Education</h3>
    <div class="it"><div class="d">2023 – 2027 (exp.)</div><b>PhD, Environmental Science &amp; Engineering</b><small>IIT (ISM) Dhanbad · Senior Research Fellow · Advisor Prof. Riya Dutta</small></div>
@@ -349,7 +412,7 @@ footer a{color:var(--mut)}
 </div></section>
 
 <section id="gallery"><div class="wrap">
- <div class="sh rv"><div><div class="n">05 FIELD NOTES</div><h2>Beyond the desk</h2></div><p>Conferences, institutes and the people behind the research.</p></div>
+ <div class="sh rv"><div><div class="n">5 · Gallery</div><h2>Conferences &amp; field visits</h2></div><p>Conferences, institutes and the people behind the research.</p></div>
  <div class="flt" id="fl" role="group" aria-label="Filter photos"></div>
  <div class="bento" id="bt"></div>
  <button class="btn showall" id="sa">Show all photos</button>
@@ -358,7 +421,7 @@ footer a{color:var(--mut)}
 
 <section id="contact"><div class="wrap">
  <div class="panel cta rv">
-  <div><div class="sh" style="margin-bottom:0"><div><div class="n">06 CONTACT</div><h2>Let's work on water security together.</h2></div></div><p style="margin-top:14px">Open to collaborations, postdoctoral positions and applied work on climate impacts, drought risk and water resources.</p></div>
+  <div><div class="sh" style="margin-bottom:0"><div><div class="n">6 · Contact</div><h2>Contact</h2></div></div><p style="margin-top:14px">Open to collaborations, postdoctoral positions and applied work on climate impacts, drought risk and water resources.</p></div>
   <div class="cl">
    <a href="mailto:23dr0122@iitism.ac.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>23dr0122@iitism.ac.in</a>
    <a href="https://www.linkedin.com/in/23dr0122" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>linkedin.com/in/23dr0122</a>
@@ -368,7 +431,7 @@ footer a{color:var(--mut)}
  </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Rahul Kumar · IIT (ISM) Dhanbad</span><a href="#top">↑ top</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Rahul Kumar · IIT (ISM) Dhanbad · Header image: IIT (ISM) Dhanbad · Spotlight figures CC BY-NC-SA 4.0</span><a href="#top">↑ top</a></div></footer>
 
 <script>
 {
@@ -376,34 +439,32 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NS='http://www.w3.org/2000/svg';
 
-/* hero: animated surface-temperature / ET field with rising vapour particles */
-{const c=$('#field'),x=c.getContext('2d');let W,H,cols,rows,S=14,t=0,P=[];
- const ramp=v=>{const s=[[8,48,107],[33,113,181],[51,225,196],[255,179,71],[255,90,78],[103,0,13]];v=Math.max(0,Math.min(.999,v))*(s.length-1);const i=v|0,f=v-i,a=s[i],b=s[i+1];return`rgb(${a[0]+(b[0]-a[0])*f|0},${a[1]+(b[1]-a[1])*f|0},${a[2]+(b[2]-a[2])*f|0})`};
- const n=(i,j,t)=>.5+.22*Math.sin(i*.16+t*.6)+.18*Math.sin(j*.21-t*.4)+.14*Math.sin((i+j)*.09+t*.3)+.1*Math.sin(Math.hypot(i-cols*.7,j-rows*.4)*.25-t);
- const size=()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);cols=Math.ceil(W/S);rows=Math.ceil(H/S);P=Array.from({length:Math.min(140,W/8|0)},()=>({x:Math.random()*W,y:Math.random()*H,v:.2+Math.random()*.6,a:Math.random()}))};
- const draw=()=>{x.clearRect(0,0,W,H);
-  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const v=n(i,j,t);x.globalAlpha=.08+.5*Math.pow(v,2.2);x.fillStyle=ramp(v);x.fillRect(i*S+1,j*S+1,S-2,S-2)}
-  x.globalAlpha=1;for(const p of P){p.y-=p.v;p.x+=Math.sin((p.y+p.a*100)*.02)*.3;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}x.fillStyle=`rgba(180,240,255,${.25+.35*p.a})`;x.fillRect(p.x,p.y,1.6,1.6)}
-  t+=.012;if(!RM&&vis)requestAnimationFrame(draw)};
- let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!RM)requestAnimationFrame(draw)}).observe(c);
- addEventListener('resize',()=>{size();if(RM)draw()});size();draw();}
 
-/* scanner ticks */
-{let g='';for(let k=0;k<72;k++){const a=k*5*Math.PI/180,r1=k%6?48.5:46.5;g+=`<line x1="${50+r1*Math.cos(a)}" y1="${50+r1*Math.sin(a)}" x2="${50+50*Math.cos(a)}" y2="${50+50*Math.sin(a)}"/>`}$('#ticks').innerHTML=g}
 
-/* typed research areas */
-{const w=['evapotranspiration','flash drought','physics-guided ML','CMIP6 projections','water security','Earth observation'],el=$('#typed');let i=0,k=w[0].length,del=true;
- if(!RM)(function step(){const s=w[i];if(del){k--;if(k<=0){del=false;i=(i+1)%w.length}}else{k++;if(k>=w[i].length){del=true;el.textContent=w[i];return setTimeout(step,1800)}}el.textContent=w[i].slice(0,Math.max(k,0));setTimeout(step,del?40:70)})();}
 
-/* research visuals (illustrative) */
-const mk=(id,html)=>{$(id).innerHTML=html};
-{let h='';const pal=['#08306b','#2171b5','#33e1c4','#ffb347','#ff5a4e'];for(let j=0;j<9;j++)for(let i=0;i<30;i++){const cx=i*14+(j%2?7:0),cy=j*16+12,v=.5+.3*Math.sin(i*.35+j*.5)+.2*Math.cos(i*.13-j*.7),inside=Math.hypot((cx-200)/180,(cy-75)/70)<1;if(inside)h+=`<polygon points="${[0,1,2,3,4,5].map(k=>{const a=Math.PI/3*k+Math.PI/6;return(cx+7.5*Math.cos(a)).toFixed(1)+','+(cy+7.5*Math.sin(a)).toFixed(1)}).join(' ')}" fill="${pal[Math.max(0,Math.min(4,Math.round(v*4)))]}" opacity=".85"/>`}mk('#v1',h)}
-{let a='',b='',u='',l='';for(let i=0;i<=80;i++){const X=i*5,base=110-i*.55,y1=base+Math.sin(i*.5)*7+Math.sin(i*1.7)*4,y2=base-12+Math.sin(i*.45+1)*6;a+=(i?'L':'M')+X+' '+y1.toFixed(1);b+=(i?'L':'M')+X+' '+y2.toFixed(1);u+=(i?'L':'M')+X+' '+(base-26-i*.12).toFixed(1);l=(i?'L':'M')+X+' '+(base+12+i*.05).toFixed(1)+l.replace(/^M/,'L')}
- mk('#v2',`<line x1="200" y1="10" x2="200" y2="145" stroke="#16304a" stroke-dasharray="3 4"/><path d="${u}${l}Z" fill="#ffb34722"/><path d="${b}" fill="none" stroke="#ffb347" stroke-width="2"/><path d="${a}" fill="none" stroke="#33e1c4" stroke-width="2" opacity=".85"/><text x="8" y="16" fill="#6f8aa3" font-family="monospace" font-size="10">historical</text><text x="208" y="16" fill="#ffb347" font-family="monospace" font-size="10">projected</text>`)}
-{const n=['KRI','GOD','CAU','NAR','TAP','MAH'];let h='';n.forEach((s,i)=>{for(let k=0;k<4;k++){const v=40+((i*37+k*53)%60),X=18+i*64+k*12;h+=`<rect x="${X}" y="${128-v}" width="9" height="${v}" rx="2" fill="${['#33e1c4','#3d9bff','#ffb347','#ff5a4e'][k]}" opacity=".8"/>`}h+=`<text x="${20+i*64}" y="143" fill="#6f8aa3" font-family="monospace" font-size="9">${s}</text>`});mk('#v3',`<line x1="10" y1="60" x2="395" y2="60" stroke="#e6f1fa" stroke-dasharray="4 4" opacity=".4"/>${h}`)}
-{let r1='',r2='';for(let i=0;i<=100;i++){const X=i*4,y=75+Math.sin(i*.18)*30+Math.sin(i*.05)*12;r1+=(i?'L':'M')+X+' '+y.toFixed(1);r2+=(i?'L':'M')+X+' '+(y+Math.sin(i*.3)*8+6).toFixed(1)}
- mk('#v4',`<path d="${r2}" fill="none" stroke="#3d9bff" stroke-width="16" opacity=".22"/><path d="${r1}" fill="none" stroke="#33e1c4" stroke-width="5" stroke-linecap="round"/><path d="${r2}" fill="none" stroke="#ffb347" stroke-width="2" stroke-dasharray="5 5"/><text x="8" y="16" fill="#33e1c4" font-family="monospace" font-size="10">channel 2021</text><text x="300" y="16" fill="#ffb347" font-family="monospace" font-size="10">monsoon</text>`)}
-
+/* Penman–Monteith interactive plot (FAO-56) */
+{const NS='http://www.w3.org/2000/svg',sv=$('#etplot'),X0=44,X1=446,Y0=226,Y1=14,TMIN=15,TMAX=44,EMAX=12;
+ const es=T=>.6108*Math.exp(17.27*T/(T+237.3)),gam=.000665*101.3;
+ const et0=(T,RH,u,Rn=15,G=0)=>{const e=es(T),ea=e*RH/100,D=4098*e/Math.pow(T+237.3,2);return(.408*D*(Rn-G)+gam*900/(T+273)*u*(e-ea))/(D+gam*(1+.34*u))};
+ const px=T=>X0+(T-TMIN)/(TMAX-TMIN)*(X1-X0),py=E=>Y0-E/EMAX*(Y0-Y1);
+ const tx=(x,y,t,a='middle',f)=>`<text x="${x}" y="${y}" text-anchor="${a}"${f?` style="fill:${f}"`:''}>${t}</text>`;
+ const draw=()=>{const T=+$('#ti').value,d=+$('#di').value,RH=+$('#hi').value,u=+$('#ui').value;
+  $('#tv').textContent=T+' °C';$('#dv').textContent='+'+d.toFixed(1)+' °C';$('#hv').textContent=RH+' %';$('#uv').textContent=u.toFixed(1)+' m/s';
+  let g='';for(let e=0;e<=EMAX;e+=2)g+=`<line x1="${X0}" x2="${X1}" y1="${py(e)}" y2="${py(e)}" stroke="#16304a"/>`+tx(X0-8,py(e)+4,e,'end');
+  for(let t=15;t<=44;t+=5)g+=`<line x1="${px(t)}" x2="${px(t)}" y1="${Y0}" y2="${Y0+4}" stroke="#2a4a6a"/>`+tx(px(t),Y0+17,t+'°');
+  g+=tx(X1,Y0+17,'T (°C)','end')+tx(X0,Y1-2,'ET₀ (mm d⁻¹)','start');
+  const line=(rh,col,w,dash)=>{let p='';for(let t=TMIN;t<=TMAX;t+=.5)p+=(t===TMIN?'M':'L')+px(t).toFixed(1)+' '+py(Math.min(EMAX,et0(t,rh,u))).toFixed(1);return`<path d="${p}" fill="none" stroke="${col}" stroke-width="${w}"${dash?' stroke-dasharray="4 4"':''}/>`};
+  [[20,'#ff5a4e'],[50,'#ffb347'],[80,'#3d9bff']].forEach(([rh,c])=>{if(Math.abs(rh-RH)>2){g+=line(rh,c,1.2,1);const yy=py(Math.min(EMAX,et0(TMAX,rh,u)));g+=tx(X1-2,yy-5,'RH '+rh+'%','end',c)}});
+  g+=line(RH,'#33e1c4',2.6);
+  const e0=et0(T,RH,u),e1=et0(T+d,RH,u);
+  g+=`<rect x="${px(T)}" y="${Y1}" width="${Math.max(0,px(T+d)-px(T))}" height="${Y0-Y1}" fill="#ff5a4e14"/>`;
+  g+=`<line x1="${px(T)}" x2="${px(T)}" y1="${py(e0)}" y2="${Y0}" stroke="#33e1c4" stroke-dasharray="3 3"/><circle cx="${px(T)}" cy="${py(e0)}" r="5" fill="#33e1c4"/>`;
+  g+=`<line x1="${px(T+d)}" x2="${px(T+d)}" y1="${py(e1)}" y2="${Y0}" stroke="#ff5a4e" stroke-dasharray="3 3"/><circle cx="${px(T+d)}" cy="${py(e1)}" r="5" fill="#ff5a4e"/>`;
+  sv.innerHTML=g;
+  $('#r0').textContent=e0.toFixed(2)+' mm';$('#r1').textContent=e1.toFixed(2)+' mm';$('#r2').textContent='+'+((e1/e0-1)*100).toFixed(1)+' %';$('#r3').textContent=(es(T)*(1-RH/100)).toFixed(2)+' kPa'};
+ ['#ti','#di','#hi','#ui'].forEach(i=>$(i).addEventListener('input',draw));draw();
+ const tex=()=>{if(!window.katex)return;$$('[data-tex]').forEach(el=>{try{katex.render(el.dataset.tex,el,{displayMode:true,throwOnError:false})}catch(e){}})};
+ if(window.katex)tex();else addEventListener('load',tex);}
 /* institution logos */
 const W='https://upload.wikimedia.org/wikipedia/';
 const lg=[["IIT","IIT (ISM) Dhanbad","PhD · SRF","IIT-ISM.png"],["BHU","Banaras Hindu Univ.","PG Diploma","bhu.jpg"],["CUR","Central Univ. Rajasthan","Master's","curaj.jpg"],["IISc","IISc Bengaluru","Monsoon School",W+"en/thumb/3/3b/Indian_Institute_of_Science_2019_logo.svg/250px-Indian_Institute_of_Science_2019_logo.svg.png"],["KGP","IIT Kharagpur","ML in Hydrology",W+"en/thumb/1/1c/IIT_Kharagpur_Logo.svg/250px-IIT_Kharagpur_Logo.svg.png"],["UCI","UC Irvine","AI for Env. Intel.",W+"commons/thumb/b/b0/The_University_of_California_Irvine.svg/250px-The_University_of_California_Irvine.svg.png"],["CCAI","Climate Change AI","Summer School","https://www.climatechange.ai/images/logo_small_green.png"],["EGU","EGU","Vienna 2026",W+"commons/thumb/b/b2/EGU_plain_blue_logo.svg/250px-EGU_plain_blue_logo.svg.png"]];
@@ -425,7 +486,7 @@ fl.onclick=e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorA
 $('#sa').onclick=()=>{bt.classList.add('all');$('#sa').hidden=true};
 let cur=0,last=null,sx=0;
 const vis=()=>[...bt.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>+b.dataset.i);
-const show=i=>{cur=i;const [f,c,t]=G[i];li.src=P+f+'.jpg';li.alt=t;lc.textContent=`${t}  ·  ${c}`};
+const show=i=>{cur=i;li.style.background='';li.style.padding='';const [f,c,t]=G[i];li.src=P+f+'.jpg';li.alt=t;lc.textContent=`${t}  ·  ${c}`};
 const move=d=>{const v=vis(),p=v.indexOf(cur);show(v[(p+d+v.length)%v.length])};
 const close=()=>{lb.classList.remove('on');document.body.style.overflow='';last&&last.focus()};
 bt.onclick=e=>{const b=e.target.closest('button');if(!b)return;last=b;show(+b.dataset.i);lb.classList.add('on');document.body.style.overflow='hidden';$('#lx').focus()};
@@ -433,6 +494,7 @@ $('#lx').onclick=close;$('#ll').onclick=()=>move(-1);$('#lr').onclick=()=>move(1
 lb.onclick=e=>{if(e.target===lb)close()};
 lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)move(dx<0?1:-1)});
+$('#figs').onclick=e=>{const f=e.target.closest('figure');if(!f)return;li.src=f.dataset.src;li.alt=f.querySelector('img').alt;lc.textContent=f.querySelector('b').textContent+'  ·  SWEAT tutorials, CC BY-NC-SA 4.0';li.style.background='#fff';li.style.padding='12px';lb.classList.add('on');document.body.style.overflow='hidden'};
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
 
 /* CV buttons appear once Rahul_Kumar_CV.pdf is in the repo */
