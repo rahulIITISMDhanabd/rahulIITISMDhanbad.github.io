@@ -34,7 +34,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 
 <style>
 .warm{height:6px;background:linear-gradient(90deg,#08306b,#2171b5,#6baed6,#deebf7,#fee0d2,#fb6a4a,#cb181d,#67000d)}
-.hero{position:relative;color:#fff;background:url(img/rain.jpg) center 40%/cover,radial-gradient(circle at 80% 20%,#1d4f7a,#071a2b 60%) #071a2b;isolation:isolate}
+.hero{position:relative;color:#fff;background:url(img/rahul-website/img/rain.jpg) center 40%/cover,radial-gradient(circle at 80% 20%,#1d4f7a,#071a2b 60%) #071a2b;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#06121fef 0%,#06121fd0 45%,#06121f70 100%)}
 .hero .in{max-width:1180px;margin:0 auto;padding:clamp(56px,9vw,110px) 20px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
 .hero .k{font:600 14px Inter,sans-serif;color:#ffb3a7;margin-bottom:14px}
@@ -86,7 +86,7 @@ main h2{font-size:clamp(26px,3vw,32px);margin-bottom:20px;padding-bottom:12px;bo
 </style>
 <div class="page">
 <aside>
- <img src="profile.jpg" onerror="this.src='img/head.jpg'" alt="Portrait of Rahul Kumar">
+ <img src="profile.jpg" onerror="this.src='img/rahul-website/img/head.jpg'" alt="Portrait of Rahul Kumar">
  <div><h1>Rahul Kumar</h1>
  <p class="r">Senior Research Fellow &amp; PhD Researcher<br>Water Security and Climate Change Lab<br>IIT (ISM) Dhanbad, India</p></div>
  <ul>
@@ -231,12 +231,12 @@ window.gone=i=>{i.closest('button').remove();if(!document.querySelector('#bt but
 const G=[["talk","Conferences","Speaking at HYDRO 2025, NIT Rourkela","t"],["monsoon","Conferences","Indo-French Monsoon School, IISc Bengaluru","w2"],["hydro","Conferences","HYDRO International 2025, NIT Rourkela","t"],["cert","Conferences","National workshop on environmental applications, IIT (ISM)",""],["iirs","Institutions","Visit to IIRS (ISRO), Dehradun","w2"],["iisc","Institutions","IISc Bengaluru, October 2026","t"],["iwst","Institutions","Institute of Wood Science and Technology, Bengaluru","t"],["geo","Institutions","Department of Applied Geology, IIT (ISM)","t"],["alumni","Institutions","Alumni Meet 2026, IIT (ISM) Dhanbad","t"],["lab","Lab life","Water Security and Climate Change Lab","w2"],["trophy","Lab life","Team win at a departmental event","w2"],["team","Lab life","Lab family","w2"],["poster","Lab life","Microplastics outreach exhibition","t"],["basant","Lab life","Basant'26","t"],["kart","Lab life","Off-duty: karting","t"],["pines","Landscapes","Pines and monsoon clouds","t"],["dusk","Landscapes","Dusk in the hills","t"]];
 const cats=["All","Conferences","Institutions","Lab life","Landscapes"];
 const bt=document.getElementById('bt'),fl=document.getElementById('fl'),lb=document.getElementById('lb'),li=document.getElementById('li'),lc=document.getElementById('lc');
-bt.innerHTML=G.map(([f,c,t,k],i)=>`<button class="${k}" data-i="${i}" data-c="${c}" aria-label="Open photo: ${t}"><img src="img/${f}.jpg" alt="${t}" loading="lazy" onerror="gone(this)"><span><small>${c}</small>${t}</span></button>`).join('');
+bt.innerHTML=G.map(([f,c,t,k],i)=>`<button class="${k}" data-i="${i}" data-c="${c}" aria-label="Open photo: ${t}"><img src="img/rahul-website/img/${f}.jpg" alt="${t}" loading="lazy" onerror="gone(this)"><span><small>${c}</small>${t}</span></button>`).join('');
 fl.innerHTML=cats.map((c,i)=>`<button aria-pressed="${i===0}" data-c="${c}">${c}</button>`).join('');
 fl.onclick=e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));bt.querySelectorAll('button').forEach(x=>x.classList.toggle('hid',b.dataset.c!=='All'&&x.dataset.c!==b.dataset.c))};
 let cur=0,last=null;
 const vis=()=>[...bt.querySelectorAll('button:not(.hid)')].map(b=>+b.dataset.i);
-const show=i=>{cur=i;const [f,c,t]=G[i];li.src=`img/${f}.jpg`;li.alt=t;lc.textContent=c+' · '+t};
+const show=i=>{cur=i;const [f,c,t]=G[i];li.src=`img/rahul-website/img/${f}.jpg`;li.alt=t;lc.textContent=c+' · '+t};
 const move=d=>{const v=vis(),p=v.indexOf(cur);show(v[(p+d+v.length)%v.length])};
 const close=()=>{lb.classList.remove('on');last&&last.focus()};
 bt.onclick=e=>{const b=e.target.closest('button');if(!b)return;last=b;show(+b.dataset.i);lb.classList.add('on');document.getElementById('lx').focus()};
